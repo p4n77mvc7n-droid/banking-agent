@@ -15,3 +15,8 @@ data/real/
 data/demo/
 .streamlit/secrets.toml
 .env.*
+
+.ruff_cache/
+.vscode/
+*.key
+*.pem

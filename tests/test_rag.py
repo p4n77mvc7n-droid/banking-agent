@@ -1,16 +1,12 @@
-"""RAG 测试：解析、切分、入库、检索、来源追踪（手册 Day 3-5 / 9.1）。"""
-import json
+"""RAG 测试：解析、切分、入库、检索、来源追踪。"""
 
 import numpy as np
 import pytest
 
 from rag.embeddings import HashingEmbedding, build_embedding
-from rag.ingest import ingest_documents, split_chunk
-from rag.pdf_parser import DocumentChunk, parse_document
-from rag.retriever import evidence_to_citations, get_store, retrieve_evidence
+from rag.pdf_parser import DocumentChunk
+from rag.retriever import retrieve_evidence
 from rag.vectorstore import VectorStore
-
-
 
 
 def test_embedding_shape_and_norm():
@@ -31,8 +27,9 @@ def test_embedding_deterministic():
 
 
 def test_retrieve_real_evidence():
-    from data.pipeline import latest, DATA
     import csv
+
+    from data.pipeline import DATA, latest
     if not (DATA/"CURRENT").exists():
         pytest.skip("须先构建真实快照")
     with (latest()/"evidence.csv").open(encoding="utf-8-sig") as f:

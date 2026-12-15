@@ -1,9 +1,10 @@
 import pandas as pd
 import pytest
-from agent.graph import run_agent
 from test_data_loader import _valid_df
+
+from agent.graph import run_agent
+from src.data_loader import validate_financial_data
 from src.metrics import calculate_bank_metrics
-from src.data_loader import validate_financial_data, load_financial_data
 
 
 def test_missing_year():

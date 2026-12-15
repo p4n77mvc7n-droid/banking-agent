@@ -1,4 +1,4 @@
-"""财务计算测试（手册 9.1：至少 20 个断言/案例）。"""
+"""财务计算测试。"""
 import math
 
 import numpy as np
@@ -129,4 +129,5 @@ def test_metric_definitions_complete():
     assert len(defs) >= 6
     for d in defs:
         assert {"name", "field", "unit", "formula", "note"}.issubset(d)
-        assert "教学版" in d["note"] or "披露值" in d["note"]
+        assert d["note"].strip() and d["formula"].strip()
+    assert "披露值" in next(d["formula"] for d in defs if d["field"] == "net_interest_margin")

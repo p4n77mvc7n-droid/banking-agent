@@ -1,8 +1,8 @@
 """财务指标计算模块。
 
-设计原则（对应手册 2.3 / 7.3）：
+计算规则
 - 所有财务数字由 Python 精确计算，不让 LLM 自行推算。
-- 教学版口径，生产使用需按年报披露定义进一步统一（见 docs/年报口径.md）。
+- 通用指标用于结构化数据分析，年报披露口径见 docs/年报口径.md。
 - 除零、缺失值不静默通过：分母为 0 时结果记为 NaN，并记录 WARNING 日志。
 """
 
@@ -69,7 +69,7 @@ def calculate_bank_metrics(df: pd.DataFrame) -> pd.DataFrame:
         if col in result.columns:
             result[col] = pd.to_numeric(result[col], errors="coerce")
 
-    # 负值与非法年份检查（数据质量门禁，见 Day 2）
+    # 负值与非法年份检查
     amount_cols = [c for c in NUMERIC_COLUMNS if c != "year" and c in result.columns]
     neg_mask = (result[amount_cols] < 0).any(axis=1)
     if bool(neg_mask.any()):
@@ -104,23 +104,23 @@ def calculate_bank_metrics(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def metric_definitions() -> list[dict]:
-    """返回指标口径字典，供报告与数据字典引用（手册 7.3 / 8.1）。"""
+    """返回指标口径字典，供报告与数据字典引用。"""
     return [
         {"name": "营业收入同比", "field": "revenue_growth", "unit": "%",
          "formula": "(本期营业收入/上期营业收入 - 1) × 100",
-         "note": "需核对营业收入定义、合并口径、比较期调整；教学版口径"},
+         "note": "需核对营业收入定义、合并口径、比较期调整"},
         {"name": "净利润同比", "field": "profit_growth", "unit": "%",
          "formula": "(本期净利润/上期净利润 - 1) × 100",
-         "note": "需确认归母净利润或净利润、是否有追溯调整；教学版口径"},
+         "note": "需确认归母净利润或净利润、是否有追溯调整"},
         {"name": "ROA", "field": "ROA", "unit": "%",
          "formula": "净利润 / 平均总资产 × 100",
-         "note": "需确认净利润口径、平均资产算法、年化方式；教学版口径"},
+         "note": "需确认净利润口径、平均资产算法、年化方式"},
         {"name": "ROE", "field": "ROE", "unit": "%",
          "formula": "净利润 / 平均净资产 × 100",
-         "note": "与加权平均 ROE 口径不同，不可直接引用披露值对比；教学版口径"},
+         "note": "与加权平均 ROE 口径不同，不可直接引用披露值对比"},
         {"name": "成本收入比", "field": "cost_income_ratio", "unit": "%",
          "formula": "营业费用 / 营业收入 × 100",
-         "note": "费用项目定义需核对，不能把所有营业费用视为监管口径；教学版口径"},
+         "note": "费用项目定义需核对，不能把所有营业费用视为监管口径"},
         {"name": "净息差", "field": "net_interest_margin", "unit": "%",
          "formula": "直接采用银行披露值",
          "note": "优先采用银行披露值，不用简化公式替代"},

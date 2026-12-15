@@ -1,10 +1,9 @@
-"""数据质量校验测试（手册 9.1：至少 10 个异常案例）。"""
+"""数据质量校验测试。"""
 import numpy as np
 import pandas as pd
 import pytest
 
 from src.data_loader import filter_by_bank_year, load_financial_data, validate_financial_data
-from src.metrics import REQUIRED_COLUMNS
 
 
 def _valid_df() -> pd.DataFrame:

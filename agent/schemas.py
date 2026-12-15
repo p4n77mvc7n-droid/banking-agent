@@ -1,4 +1,4 @@
-"""Agent 输出结构（手册 8.1）。
+"""Agent 输出结构。
 
 用 Pydantic 定义并校验，不依赖 Prompt 要求模型输出合法 JSON。
 区分「可核验事实 facts」「解释/推论 analysis」「局限 limitations」「来源 sources」。

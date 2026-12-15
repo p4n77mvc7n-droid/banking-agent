@@ -1,0 +1,30 @@
+[
+  {
+    "date": "2023-06-20",
+    "issuer": "全国银行间同业拆借中心",
+    "title": "LPR 两个期限均下调 10 个基点",
+    "detail": "1 年期为 3.55%，5 年期以上为 4.20%。",
+    "url": "https://ah.mof.gov.cn/lianzhengjianshe/202306/t20230620_3891677.htm"
+  },
+  {
+    "date": "2024-10-21",
+    "issuer": "全国银行间同业拆借中心",
+    "title": "10 月 LPR 报价",
+    "detail": "1 年期为 3.10%，5 年期以上为 3.60%。",
+    "url": "https://jrj.sh.gov.cn/SCGK194/20241021/31fcb06642fc400ea1dd8cc0ddcddb1e.html"
+  },
+  {
+    "date": "2025-05-08",
+    "issuer": "中国人民银行",
+    "title": "政策利率下调 10 个基点",
+    "detail": "公开市场 7 天逆回购操作利率从 1.50% 降至 1.40%。",
+    "url": "https://jrj.sh.gov.cn/SCGK194/20260211/ca47d0d49e9e4cdab07a5fd2d1f1f747.html"
+  },
+  {
+    "date": "2025-05-20",
+    "issuer": "全国银行间同业拆借中心",
+    "title": "LPR 两个期限均下调 10 个基点",
+    "detail": "1 年期为 3.00%，5 年期以上为 3.50%。",
+    "url": "https://jrj.sh.gov.cn/SCGK194/20260211/ca47d0d49e9e4cdab07a5fd2d1f1f747.html"
+  }
+]

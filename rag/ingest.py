@@ -1,4 +1,4 @@
-"""文档入库与切分（手册 Day 4）。
+"""文档入库与切分。
 
 ingest_documents()：批量导入 PDF，重复文件检查，统一切分，
 生成向量并持久化索引。切分保留元数据，避免在表格行中间切断。
@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 from .embeddings import BaseEmbedding, build_embedding
-from .pdf_parser import DocumentChunk, parse_document, ParseReport
+from .pdf_parser import DocumentChunk, ParseReport, parse_document
 from .vectorstore import VectorStore
 
 

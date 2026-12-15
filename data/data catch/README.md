@@ -6,6 +6,7 @@
 |---|---|
 | discover.py | 调用[巨潮资讯招商银行公告页](https://www.cninfo.com.cn/new/disclosure/stock?orgId=gssh0600036&stockCode=600036)对应的公开分页查询，匹配股票代码、机构、标题、报告期、公告编号、附件格式 |
 | sources.json、sha256.json | 正式年度范围、已核验 PDF 链接与原件指纹 |
+| policies.json | 经人工筛选的利率事件和官方页面，按事件年度与财务数据对照 |
 | fetch.py | 仅限固定 HTTPS 主机，禁止重定向。缓存原件，限制文件大小和下载频率，对部分临时错误有限重试 |
 | clean.py | 标题和行名定位，全半角、脚注、负数和千分位处理。对年度、单位、列数和财务关系做硬校验 |
 | hooks.py | 检查来源和证据，复算面板，失败时验证历史版本 |

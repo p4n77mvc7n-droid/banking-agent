@@ -1,5 +1,6 @@
 import pytest
 from data.fetch import DATA
+
 from agent.graph import run_agent
 
 pytestmark = pytest.mark.skipif(not (DATA/"CURRENT").exists(), reason="需要本地快照")
@@ -17,8 +18,9 @@ def test_qa(question,expected):
 
 
 def test_export(tmp_path):
-    from report.exporter import export_excel, export_pdf
     from openpyxl import load_workbook
+
+    from report.exporter import export_excel, export_pdf
     result = run_agent("2025年净息差")
     path = export_excel(result, tmp_path/"report.xlsx")
     assert load_workbook(path)["可核验事实"]["B2"].value=="1.87%"

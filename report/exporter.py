@@ -1,4 +1,4 @@
-"""报告导出模块（手册 Day 12）。
+"""报告导出模块。
 
 支持 PDF 与 Excel，内容含：任务说明、数据范围、核心指标、分析结论、
 证据来源、局限性与计算口径。图表标题与单位明确，仅接受已核验真实数据。
@@ -12,7 +12,7 @@ from agent.schemas import AgentOutput
 
 try:
     from openpyxl import Workbook
-    from openpyxl.styles import Font, Alignment
+    from openpyxl.styles import Alignment, Font
 except ImportError:  # pragma: no cover
     Workbook = None
 
@@ -33,7 +33,7 @@ def export_excel(out: AgentOutput, path: str | Path = "reports/output/analysis.x
     wb = Workbook()
     ws = wb.active
     ws.title = "分析概览"
-    ws.append(["银行智能经营分析 Agent - 分析报告"])
+    ws.append(["Banking Agent · 银行年度经营分析"])
     ws["A1"].font = Font(bold=True, size=14)
     ws.append(["任务类型", out.task_type])
     ws.append(["用户问题", out.query])
@@ -44,10 +44,9 @@ def export_excel(out: AgentOutput, path: str | Path = "reports/output/analysis.x
     ws.append([])
 
     ws2 = wb.create_sheet("可核验事实")
-    ws2.append(["事实陈述", "数值/原文", "来源", "页码", "是否模拟"])
+    ws2.append(["事实陈述", "数值/原文", "来源", "页码"])
     for f in out.facts:
-        ws2.append([f.statement, f.value, f.source, f.page if f.page is not None else "",
-                    "是" if f.is_demo else "否"])
+        ws2.append([f.statement, f.value, f.source, f.page if f.page is not None else ""])
     _style_header(ws2)
 
     ws3 = wb.create_sheet("分析")
@@ -57,9 +56,9 @@ def export_excel(out: AgentOutput, path: str | Path = "reports/output/analysis.x
     _style_header(ws3)
 
     ws4 = wb.create_sheet("来源")
-    ws4.append(["来源名称", "类别", "年度", "页码", "是否模拟"])
+    ws4.append(["来源名称", "类别", "年度", "页码"])
     for s in out.sources:
-        ws4.append([s.name, s.kind, s.year or "", s.page or "", "是" if s.is_demo else "否"])
+        ws4.append([s.name, s.kind, s.year or "", s.page or ""])
     _style_header(ws4)
 
     ws5 = wb.create_sheet("局限与口径")
@@ -109,12 +108,12 @@ def _register_chinese_font(pdfmetrics):
 
 def export_pdf(out: AgentOutput, path: str | Path = "reports/output/analysis.pdf") -> Path:
     """导出 PDF 报告（含中文），文本自动换行。"""
-    from reportlab.lib.pagesizes import A4
-    from reportlab.lib.units import mm
     from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.lib.units import mm
     from reportlab.pdfbase import pdfmetrics
-    from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle)
-    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
     if not out.facts or any(f.is_demo for f in [*out.facts, *out.sources]):
         raise ValueError("仅允许导出有真实证据的报告")
@@ -128,7 +127,7 @@ def export_pdf(out: AgentOutput, path: str | Path = "reports/output/analysis.pdf
 
     doc = SimpleDocTemplate(str(path), pagesize=A4, topMargin=15 * mm, bottomMargin=15 * mm)
     story = []
-    story.append(Paragraph("银行智能经营分析 Agent - 分析报告", h1))
+    story.append(Paragraph("Banking Agent · 银行年度经营分析", h1))
     story.append(Paragraph(f"任务类型：{out.task_type} ｜ 耗时：{out.elapsed_ms} ms", small))
     story.append(Paragraph(f"用户问题：{_esc(out.query)}", body))
     story.append(Spacer(1, 6))
@@ -152,7 +151,11 @@ def export_pdf(out: AgentOutput, path: str | Path = "reports/output/analysis.pdf
         ]))
         story.append(t)
 
-    story.append(Paragraph("三、分析与解释", h2))
+    if out.analysis:
+        story.append(Paragraph("三、分析与解释", h2))
+    else:
+        story.append(Paragraph("三、计算依据", h2))
+        story.append(Paragraph("金额以人民币亿元列示。同比采用年报同表比较期，变动额为本期减上期。",body))
     for a in out.analysis:
         story.append(Paragraph(f"• {_esc(a.statement)}（置信度：{a.confidence}）", body))
 
@@ -162,8 +165,7 @@ def export_pdf(out: AgentOutput, path: str | Path = "reports/output/analysis.pdf
 
     story.append(Paragraph("五、来源", h2))
     for s in out.sources:
-        tag = " [模拟]" if s.is_demo else ""
-        story.append(Paragraph(f"• {_esc(s.name)}（{s.kind}）{tag}", small))
+        story.append(Paragraph(f"• {_esc(s.name)}（{s.kind}）", small))
 
     story.append(Paragraph("六、数据口径", h2))
     story.append(Paragraph("集团合并口径，净利息收益率采用披露值，页码从 PDF 封面起算。", small))

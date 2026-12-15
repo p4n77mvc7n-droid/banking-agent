@@ -5,14 +5,14 @@ import argparse
 import csv
 import io
 import json
-import tempfile
 import re
-from .discover import discover, REGISTRY
-from .hooks import before_publish, on_failure, validate_files
+import tempfile
 from pathlib import Path
 
-from .clean import BANK, F, RATIOS, parse_pdf, pct, reconcile, require
+from .clean import BANK, RATIOS, F, parse_pdf, pct, reconcile, require
+from .discover import REGISTRY, discover
 from .fetch import DATA, atomic, collect, digest
+from .hooks import before_publish, on_failure, validate_files
 
 
 def as_csv(rows):

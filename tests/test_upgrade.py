@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 import pytest
@@ -59,7 +58,7 @@ def real_files():
 
 
 def test_rollback(tmp_path, real_files):
-    from data.pipeline import publish, latest, rollback, resolve
+    from data.pipeline import latest, publish, resolve, rollback
     first = publish(real_files, tmp_path)
     second = publish(dict(real_files, **{"panel.csv": real_files["panel.csv"].replace(b"\r\n", b"\n")}), tmp_path)
     assert second != first
@@ -77,7 +76,7 @@ def test_rollback(tmp_path, real_files):
 
 
 def test_no_untrusted_publish(tmp_path, real_files):
-    from data.pipeline import publish, latest
+    from data.pipeline import latest, publish
     first = publish(real_files, tmp_path)
     for name, contents in [("evidence.csv", real_files["evidence.csv"].replace(b"False", b"True",1)),
                            ("manifest.csv",real_files["manifest.csv"].replace(b"cninfo", b"untrusted")),
@@ -110,9 +109,10 @@ def test_negative_cells_not_footnotes():
 
 
 def test_archive_guard(tmp_path):
-    from hooks.restore_v1 import restore
-    from zipfile import ZipFile
     from hashlib import sha256
+    from zipfile import ZipFile
+
+    from hooks.restore_v1 import restore
     bundle = tmp_path/"v1.zip"
     with ZipFile(bundle,"w") as z:
         z.writestr("../app.py", "")
@@ -123,7 +123,7 @@ def test_archive_guard(tmp_path):
 
 
 def test_publication_failure_preserves_last_good(tmp_path, real_files):
-    from data.pipeline import run, publish, latest
+    from data.pipeline import latest, publish, run
     first = publish(real_files, tmp_path)
     with pytest.raises(FileNotFoundError):
         run(tmp_path, offline=True)
@@ -131,9 +131,10 @@ def test_publication_failure_preserves_last_good(tmp_path, real_files):
 
 
 def test_non_report_cannot_be_released(tmp_path, real_files):
-    from data.pipeline import publish
+    import csv
+    import io
+
     from data.hooks import validate_files
-    import csv, io
     from data.pipeline import as_csv
     rows = list(csv.DictReader(io.StringIO(real_files["evidence.csv"].decode("utf-8-sig"))))
     rows[0]["original_line"] = "不对应的表格行 " + rows[0]["token"]

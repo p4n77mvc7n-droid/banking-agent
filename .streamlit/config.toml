@@ -1,9 +1,30 @@
 [theme]
-base = "light"
-primaryColor = "#006F68"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F0F5F5"
-textColor = "#183348"
+base = "dark"
+primaryColor = "#E5C183"
+backgroundColor = "#101113"
+secondaryBackgroundColor = "#1C1D20"
+textColor = "#F4F1EA"
+linkColor = "#E5C183"
+linkUnderline = false
+borderColor = "#393938"
+dataframeBorderColor = "#303133"
+dataframeHeaderBackgroundColor = "#202124"
+dataframeHeaderTextColor = "#E5C183"
+codeBackgroundColor = "#1C1D20"
+baseRadius = "10px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "0.5rem"
+font = 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif'
+
+[theme.sidebar]
+backgroundColor = "#161719"
+secondaryBackgroundColor = "#232427"
+paddingTop = "0.5rem"
+
+[client]
+toolbarMode = "minimal"
 
 [browser]
 gatherUsageStats = false

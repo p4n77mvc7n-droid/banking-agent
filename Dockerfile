@@ -1,4 +1,4 @@
-# Banking Intelligence Agent - 容器化部署（手册 Day 13）
+# Banking Agent
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

@@ -53,7 +53,7 @@ class HashingEmbedding(BaseEmbedding):
     """离线哈希 TF-IDF Embedding：无需模型、无需网络、结果确定可复现。
 
     使用字符 1/2/3-gram + 词 token，做子词级语义近似。适合中小规模语料的关键词
-    与短语检索演示。生产环境建议替换为 SentenceTransformerEmbedding。
+    与短语检索。可选用 SentenceTransformerEmbedding 进行语义检索。
     """
 
     def __init__(self, dim: int = 512, seed: int = 0):

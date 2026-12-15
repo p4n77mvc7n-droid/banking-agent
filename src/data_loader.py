@@ -1,4 +1,4 @@
-"""结构化数据读取与校验模块（手册 Day 2）。
+"""结构化数据读取与校验模块。
 
 接口：
     load_financial_data(path)       -> DataFrame

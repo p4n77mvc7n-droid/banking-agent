@@ -4,7 +4,7 @@ import io
 import json
 from pathlib import Path
 
-from .clean import BANK, F, RATIOS, BRIDGE, AMOUNT, number, require, reconcile, compact
+from .clean import AMOUNT, BANK, BRIDGE, RATIOS, F, compact, number, reconcile, require
 
 FILES = {"panel.csv", "manifest.csv", "evidence.csv", "checks.csv"}
 

@@ -12,10 +12,11 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 
-# 数据：模拟数据与真实数据分开；原始年报不入库
+# 数据原件与索引
 data/real/*
 !data/real/.gitkeep
 data/index/

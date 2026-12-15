@@ -3,10 +3,10 @@ import io
 from decimal import Decimal
 
 import pytest
+from data.clean import F, extract, number, reconcile, row
+from data.pipeline import bundle, publish
 
 from data import fetch
-from data.clean import F, number, row, extract, reconcile
-from data.pipeline import bundle, latest, publish
 
 
 @pytest.mark.parametrize("token", ["", "–", "NaN", "inf", "1,2", "1O0", "1.5", "—"])

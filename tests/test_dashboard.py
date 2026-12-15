@@ -1,6 +1,6 @@
 import pytest
-from streamlit.testing.v1 import AppTest
 from data.fetch import DATA, ROOT
+from streamlit.testing.v1 import AppTest
 
 
 @pytest.mark.skipif(not (DATA / "CURRENT").exists(), reason="需要真实快照")
