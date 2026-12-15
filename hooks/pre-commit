@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+# 只检查 Git 暂存区，不读取凭据和数据目录。
+python_bin=.venv/bin/python
+if [ ! -x "$python_bin" ]; then python_bin=python3; fi
+"$python_bin" hooks/check_staged.py

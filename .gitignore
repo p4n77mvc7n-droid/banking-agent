@@ -1,0 +1,42 @@
+# 环境与密钥
+.env
+.venv/
+venv/
+env/
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# 数据：模拟数据与真实数据分开；原始年报不入库
+data/real/*
+!data/real/.gitkeep
+data/index/
+
+# 生成物
+dist/
+build/
+*.egg
+*.log
+reports/output/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+.cache/
+
+.rollback/
+
+data/demo/
+.streamlit/secrets.toml
+.env.*
